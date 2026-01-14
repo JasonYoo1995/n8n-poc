@@ -1,0 +1,34 @@
+{
+  "name": "00 Clone PoC Repositories",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "resource": "repository",
+        "operation": "create",
+        "owner": "={{ $json.owner }}",
+        "repository": "={{ $json.name }}",
+        "description": "PoC 전용 Repository (AI 자동화 실험용)",
+        "additionalFields": {
+          "private": true
+        }
+      },
+      "id": "create-backend-poc",
+      "name": "Create Backend PoC",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1,
+      "position": [650, 200]
+    }
+  ],
+  "connections": {},
+  "settings": {},
+  "staticData": null,
+  "tags": []
+}
